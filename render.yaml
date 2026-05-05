@@ -1,0 +1,15 @@
+# render.yaml — Render Cloud Platform Configuration
+# Place this file in root of your GitHub repository
+
+services:
+  - type: web
+    name: image-labeller-api
+    runtime: python
+    region: singapore          # Closest to India
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: GOOGLE_CREDENTIALS_JSON
+        sync: false            # Secret — set manually in Render Dashboard
